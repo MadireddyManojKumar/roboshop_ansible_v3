@@ -7,16 +7,17 @@
 # action: create
 
 
+
 #roboshop microservices host ip address
-mongodb_host: mongodb.manojkumar.blog
-redis_host: redis.manojkumar.blog
-mysql_host: mysql.manojkumar.blog
-rabbitmq_host: rabbitmq.manojkumar.blog
-catalogue_host: catalogue.manojkumar.blog
-user_host: user.manojkumar.blog
-cart_host: cart.manojkumar.blog
-shipping_host: shipping.manojkumar.blog
-payment_host: payment.manojkumar.blog
+mongodb_host: mongodb-{{ env }}.manojkumar.blog
+redis_host: redis-{{ env }}.manojkumar.blog
+mysql_host: mysql-{{ env }}.manojkumar.blog
+rabbitmq_host: rabbitmq-{{ env }}.manojkumar.blog
+catalogue_host: catalogue-{{ env }}.manojkumar.blog
+user_host: user-{{ env }}.manojkumar.blog
+cart_host: cart-{{ env }}.manojkumar.blog
+shipping_host: shipping-{{ env }}.manojkumar.blog
+payment_host: payment-{{ env }}.manojkumar.blog
 
 
 
