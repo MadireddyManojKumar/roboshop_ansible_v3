@@ -19,13 +19,16 @@
   #     password: "{{ mysql_root_password }}"
   #     check_implicit_admin: true
   #     state: present
-
-- name: Install boto3 and botocore
-  ansible.builtin.pip:
-    name:
-      - boto3
-      - botocore
-    state: present
+- name: check if root password is already set
+  command: mysql -u root -e "SELECT 1"
+  environment:
+    MYSQL_PWD: "{{ mysql_root_password }}"
+  register: root_password_check
+  changed_when: false
+  failed_when: false
+  no_log: true
 
 - name: setup mysql root password
   command: mysql_secure_installation --set-root-pass "{{ mysql_root_password }}"
+  when: root_password_check.rc != 0
+  no_log: true
