@@ -13,21 +13,21 @@ mongodb_host: mongodb-{{ env }}.manojkumar.blog
 redis_host: redis-{{ env }}.manojkumar.blog
 mysql_host: mysql-{{ env }}.manojkumar.blog
 rabbitmq_host: rabbitmq-{{ env }}.manojkumar.blog
-catalogue_host: catalogue-{{ env }}.manojkumar.blog
-user_host: user-{{ env }}.manojkumar.blog
-cart_host: cart-{{ env }}.manojkumar.blog
-shipping_host: shipping-{{ env }}.manojkumar.blog
-payment_host: payment-{{ env }}.manojkumar.blog
+catalogue_host: catalogue.backend-alb-{{ env }}.manojkumar.blog
+user_host: user.backend-alb-{{ env }}.manojkumar.blog
+cart_host: cart.backend-alb-{{ env }}.manojkumar.blog
+shipping_host: shipping.backend-alb-{{ env }}.manojkumar.blog
+payment_host: payment.backend-alb-{{ env }}.manojkumar.blog
 
 
 
 # #credentials
 # ansible_user: ec2-user
 # ansible_password: DevOps321
-# shipping_db_user: shipping
-# shipping_db_password: RoboShop@1 
-# mysql_root_password: RoboShop@1
-# rabbitmq_user: roboshop
-# rabbitmq_password: RoboShop@1
+shipping_db_user: shipping
+shipping_db_password: RoboShop@1 
+mysql_root_password: RoboShop@1
+rabbitmq_user: roboshop
+rabbitmq_password: roboshop123
 # appname: roboshop
 # version: v2
