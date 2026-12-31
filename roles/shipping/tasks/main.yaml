@@ -13,24 +13,22 @@
     name: common
     tasks_from: systemd-setup
 
-- name: check cities table exists
-  command: mysql -h "{{ mysql_host }}" -u root -p{{ mysql_root_password }} -N -B -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'cities' AND table_name = 'cities';"
-  register: cities_table
-  changed_when: false
-  tags:
-  - mysql
-
 - name: check cities data exist or not
   command: mysql -h "{{ mysql_host }}" -u root -p{{ mysql_root_password }} -N -B -e "SELECT COUNT(*) FROM cities.cities;"
   register: cities_count
-  when: cities_table.stdout | int > 0
-  changed_when: false
+  ignore_errors: true
+  tags:
+  - mysql
+
+- name: print cities_count
+  debug:
+    msg: "{{ cities_count }}"
   tags:
   - mysql
 
 - name: load cities data into mysql
   shell: mysql -h "{{ mysql_host }}" -u root -p{{ mysql_root_password }} < /app/db/master-data.sql
-  when: cities_table.stdout | int == 0 or cities_count.stdout | int == 0
+  when: cities_count.rc != 0 or cities_count.stdout | int == 0
   tags:
   - mysql
 
