@@ -3,7 +3,7 @@
 # instance_type: t3.micro
 # instances: ["mongodb"]
 # #instances: ["mongodb", "redis", "mysql", "rabbitmq", "catalogue", "user", "cart", "shipping", "payment", "frontend"]
-# domain_name: manojkumar.blog
+domain_name: manojkumar.blog
 # action: create
 
 
